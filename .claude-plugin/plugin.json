@@ -1,0 +1,23 @@
+{
+  "name": "vexqo-research",
+  "version": "1.2.0",
+  "description": "Research public markets and creators, visualize the evidence, and turn findings into original product demos and Reels.",
+  "author": {
+    "name": "Vexqo",
+    "email": "hello@vexqo.dev",
+    "url": "https://vexqo.dev"
+  },
+  "homepage": "https://vexqo.dev",
+  "keywords": [
+    "market research",
+    "public data",
+    "ecommerce",
+    "creator research",
+    "Reels"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "privacyPolicyUrl": "https://vexqo.dev/privacy/",
+  "repository": "https://github.com/vexqohq/skills",
+  "license": "MIT"
+}

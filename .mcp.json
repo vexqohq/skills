@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vexqo": {
+      "type": "http",
+      "url": "https://api.vexqo.dev/mcp"
+    }
+  }
+}

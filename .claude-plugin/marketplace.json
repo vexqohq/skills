@@ -1,0 +1,13 @@
+{
+  "name": "vexqo",
+  "description": "Vexqo public research, writing and Reel production skills.",
+  "owner": {
+    "name": "Vexqo"
+  },
+  "plugins": [
+    {
+      "name": "vexqo-research",
+      "source": "./"
+    }
+  ]
+}

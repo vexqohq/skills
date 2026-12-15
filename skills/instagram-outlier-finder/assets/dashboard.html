@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instagram Outlier Finder · Vexqo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d2032;
+        --muted: #565d72;
+        --paper: #fbfbfd;
+        --card: #f1f2f7;
+        --line: #dfe3ef;
+        --accent: #4342cc;
+        --blue: #dfe6ff;
+        --green: #cfff9c;
+        --radius: 24px;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        -webkit-tap-highlight-color: transparent;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .layout {
+        max-width: 1530px;
+        margin: auto;
+        padding: 21px;
+        display: grid;
+        grid-template-columns: 208px minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+      .rail {
+        position: sticky;
+        top: 21px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 22px 14px;
+        min-height: calc(100vh - 42px);
+        border-radius: 29px;
+        background: #eff0f5;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 22px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        padding: 0 10px;
+      }
+      .mark {
+        width: 33px;
+        height: 33px;
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: white;
+        border-radius: 11px;
+        font-size: 20px;
+        line-height: 1;
+      }
+      .workspace {
+        background: white;
+        border-radius: 17px;
+        padding: 13px 15px;
+        font-weight: 650;
+        font-size: 13px;
+      }
+      .workspace small,
+      .rail-footer {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 3px;
+      }
+      .rail nav {
+        display: grid;
+        gap: 5px;
+      }
+      .rail nav a {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        text-decoration: none;
+        padding: 11px 12px;
+        color: var(--muted);
+        font-size: 14px;
+        border-radius: 14px;
+      }
+      .rail nav a:hover,
+      .rail nav a[aria-current] {
+        background: white;
+        color: var(--ink);
+      }
+      .rail nav a[aria-current] {
+        font-weight: 700;
+      }
+      .nav-icon {
+        color: var(--accent);
+        font-size: 17px;
+        width: 19px;
+        text-align: center;
+      }
+      .rail-footer {
+        margin: auto 10px 1px;
+      }
+      .rail-footer a {
+        text-decoration: none;
+      }
+      .main {
+        width: 100%;
+        min-width: 0;
+        padding: 2px 6px 45px;
+      }
+      .top {
+        min-height: 49px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+      .top strong {
+        font-size: 14px;
+      }
+      .top-actions,
+      .actions,
+      .filters {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill,
+      .top select,
+      .filters select,
+      .filters input,
+      .edit input {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        color: var(--ink);
+        padding: 9px 13px;
+        font-size: 13px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        white-space: nowrap;
+        font-weight: 650;
+      }
+      .pill:hover {
+        border-color: var(--accent);
+      }
+      .primary {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .primary:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.04fr 0.96fr;
+        min-height: 282px;
+        align-items: stretch;
+        overflow: hidden;
+        border-radius: 30px;
+        background: var(--blue);
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        margin: 13px;
+        padding: 25px 27px;
+        background: #fbfcff;
+        border-radius: 23px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        flex-direction: column;
+      }
+      .hero small,
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 780;
+        letter-spacing: 0.095em;
+        text-transform: uppercase;
+        color: #4f51a4;
+      }
+      .hero h1,
+      .page-head h1 {
+        font-size: clamp(35px, 4.2vw, 60px);
+        font-weight: 740;
+        line-height: 0.98;
+        letter-spacing: -0.075em;
+        margin: 10px 0 12px;
+      }
+      .hero p,
+      .page-head p {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 0 0 17px;
+        line-height: 1.55;
+        max-width: 420px;
+      }
+      .hero-graphic {
+        padding: 27px 26px 23px 15px;
+        isolation: isolate;
+        display: grid;
+        align-content: center;
+        position: relative;
+        background-image: radial-gradient(#9baafc 1px, transparent 1px);
+        background-size: 15px 15px;
+      }
+      .graphic-inner {
+        background: #edf0ff;
+        min-width: 0;
+        border: 1px solid #aebafa;
+        border-radius: 21px;
+        padding: 16px 17px 12px;
+        box-shadow: 6px 6px 0 #b9c7ff;
+        transform: rotate(-2deg);
+      }
+      .graphic-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 740;
+      }
+      .graphic-top span:last-child {
+        color: #4141a1;
+      }
+      .bars {
+        height: 118px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 11px;
+      }
+      .bar {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        gap: 7px;
+        min-width: 0;
+      }
+      .bar-track {
+        position: relative;
+        background: #dce4ff;
+        border-radius: 10px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .bar-fill {
+        width: 100%;
+        min-height: 0;
+        background: #8185ee;
+        border-radius: 8px;
+      }
+      .bar:last-child .bar-fill {
+        background: var(--green);
+      }
+      .bar-track strong {
+        position: absolute;
+        top: 7px;
+        font-size: 12px;
+        color: #29265c;
+      }
+      .bar-label {
+        text-align: center;
+        font-size: 11px;
+        color: #4d5275;
+        white-space: nowrap;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 13px;
+        margin: 15px 0;
+      }
+      .stat,
+      .panel {
+        background: var(--card);
+        border-radius: var(--radius);
+      }
+      .stat {
+        padding: 15px 17px;
+        min-height: 104px;
+        display: grid;
+        gap: 3px;
+      }
+      .stat-label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 650;
+      }
+      .stat strong {
+        font-size: 30px;
+        line-height: 1.04;
+        letter-spacing: -1.6px;
+        font-weight: 750;
+      }
+      .stat small,
+      .meta {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .panel {
+        padding: 19px;
+        margin-bottom: 15px;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .panel h2,
+      .panel h3 {
+        margin: 0;
+        letter-spacing: -0.045em;
+      }
+      .panel h2 {
+        font-size: 22px;
+      }
+      .panel h3 {
+        font-size: 17px;
+      }
+      .panel p {
+        line-height: 1.55;
+      }
+      .shortlist {
+        display: grid;
+        gap: 8px;
+      }
+      .short-row {
+        background: #fff;
+        border-radius: 17px;
+        padding: 12px 14px;
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        gap: 11px;
+        align-items: center;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        width: 39px;
+        height: 39px;
+        border-radius: 13px;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        color: #373286;
+        background: #e6e2ff;
+      }
+      .short-row:nth-child(3n + 2) .avatar {
+        background: #ddf0ff;
+        color: #184772;
+      }
+      .short-row:nth-child(3n + 3) .avatar {
+        background: #def6d1;
+        color: #2d5a39;
+      }
+      .creator-name {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 750;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+      .creator-name:hover {
+        text-decoration: underline;
+      }
+      .short-row p {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .short-row .score {
+        display: grid;
+        justify-items: end;
+        gap: 3px;
+        white-space: nowrap;
+      }
+      .score strong {
+        background: #e8eaff;
+        color: #343394;
+        padding: 5px 9px;
+        border-radius: 12px;
+        font-size: 14px;
+      }
+      .score small {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .caveat {
+        margin: 11px 1px 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .page-head {
+        margin: 9px 0 23px;
+      }
+      .page-head h1 {
+        font-size: 42px;
+      }
+      .table-box {
+        overflow-x: auto;
+        background: #fff;
+        border-radius: 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        text-align: left;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #eef0f6;
+        white-space: nowrap;
+      }
+      th {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 750;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      tbody tr:hover {
+        background: #f8f8fd;
+      }
+      .table-box a {
+        text-underline-offset: 2px;
+      }
+      .number {
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      .filters {
+        margin-bottom: 13px;
+      }
+      .filters input {
+        min-width: 180px;
+      }
+      .empty {
+        padding: 14px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .list-editor {
+        display: grid;
+        gap: 10px;
+      }
+      .edit {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .edit input {
+        min-width: min(100%, 260px);
+      }
+      .creator-list {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .creator-list li {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        background: white;
+        border-radius: 22px;
+        padding: 5px 5px 5px 11px;
+        font-size: 13px;
+      }
+      .creator-list a {
+        text-decoration: none;
+      }
+      .remove {
+        background: #f0f1f8;
+        border: 0;
+        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        color: #4a4b70;
+      }
+      .remove:hover {
+        background: #e0e3ff;
+      }
+      .ideas {
+        display: grid;
+        gap: 12px;
+      }
+      .idea {
+        background: white;
+        padding: 16px;
+        border-radius: 18px;
+      }
+      .idea h3 {
+        margin-bottom: 6px;
+      }
+      .idea blockquote {
+        margin: 0 0 10px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+      }
+      .idea p {
+        margin: 5px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .idea .fit {
+        display: inline-block;
+        background: var(--green);
+        color: #284225;
+        font-size: 11px;
+        font-weight: 750;
+        border-radius: 30px;
+        padding: 4px 8px;
+        float: right;
+      }
+      .refresh-text {
+        width: 100%;
+        min-height: 150px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        margin-top: 8px;
+      }
+      .status {
+        min-height: 1.35em;
+        margin: 3px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .status:empty {
+        display: none;
+      }
+      @media (max-width: 1030px) {
+        .layout {
+          grid-template-columns: 164px minmax(0, 1fr);
+          gap: 17px;
+        }
+        .main {
+          padding-inline: 0;
+        }
+        .rail {
+          padding-inline: 9px;
+        }
+        .hero-copy {
+          padding: 19px;
+        }
+        .hero-graphic {
+          padding-right: 17px;
+        }
+        .stat {
+          padding: 13px;
+        }
+      }
+      @media (max-width: 720px) {
+        .layout {
+          display: block;
+          padding: 11px;
+        }
+        .rail {
+          position: static;
+          min-height: 0;
+          gap: 9px;
+          padding: 10px 10px 8px;
+          border-radius: 20px;
+        }
+        .brand {
+          font-size: 19px;
+        }
+        .mark {
+          width: 27px;
+          height: 27px;
+        }
+        .workspace,
+        .rail-footer {
+          display: none;
+        }
+        .rail nav {
+          display: flex;
+          gap: 3px;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+        .rail nav a {
+          padding: 8px;
+          font-size: 12px;
+          gap: 4px;
+        }
+        .nav-icon {
+          display: none;
+        }
+        .main {
+          padding-top: 7px;
+        }
+        .top {
+          margin-bottom: 8px;
+        }
+        .top strong {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          border-radius: 24px;
+        }
+        .hero-copy {
+          margin: 9px;
+          padding: 19px;
+        }
+        .hero h1 {
+          font-size: clamp(33px, 8vw, 48px);
+        }
+        .hero-graphic {
+          padding: 12px 19px 17px;
+        }
+        .graphic-inner {
+          transform: none;
+        }
+        .bars {
+          height: 78px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 7px;
+          margin: 10px 0;
+        }
+        .stat {
+          min-height: 85px;
+        }
+        .stat strong {
+          font-size: 26px;
+        }
+        .panel {
+          padding: 12px;
+        }
+        .short-row {
+          padding: 10px;
+          gap: 7px;
+          grid-template-columns: 29px minmax(0, 1fr) auto;
+        }
+        .avatar {
+          width: 29px;
+          height: 29px;
+        }
+        .page-head h1 {
+          font-size: 35px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="rail">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">↗</span> Vexqo
+        </div>
+        <div class="workspace">
+          Instagram research<small>Outlier Finder</small>
+        </div>
+        <nav aria-label="Dashboard">
+          <a href="#overview"
+            ><span class="nav-icon" aria-hidden="true">◈</span> Overview</a
+          >
+          <a href="#reels"
+            ><span class="nav-icon" aria-hidden="true">▤</span> Reels</a
+          >
+          <a href="#watchlist"
+            ><span class="nav-icon" aria-hidden="true">◉</span> Watchlist</a
+          >
+          <a href="#ideas"
+            ><span class="nav-icon" aria-hidden="true">✦</span> Content ideas</a
+          >
+          <a href="#history"
+            ><span class="nav-icon" aria-hidden="true">◷</span> Run history</a
+          >
+        </nav>
+        <div class="rail-footer">
+          <a href="https://vexqo.dev/" target="_blank" rel="noopener noreferrer"
+            >vexqo.dev ↗</a
+          >
+        </div>
+      </aside>
+      <main class="main">
+        <header class="top">
+          <strong>Instagram Outlier Finder</strong>
+          <div class="top-actions">
+            <select id="run" aria-label="Saved run"></select
+            ><a class="pill" href="#watchlist">Manage watchlist</a>
+          </div>
+        </header>
+        <section id="overview">
+          <div class="hero">
+            <div class="hero-copy">
+              <small id="run-date">Saved scan</small>
+              <h1>Find the Reels<br />that broke out.</h1>
+              <p>
+                Compare likes and comments with each creator’s median, then turn
+                the strongest formats into original ideas.
+              </p>
+              <div class="actions">
+                <a class="pill primary" href="#reels">Explore Reels ↗</a
+                ><a class="pill" href="#ideas">See content ideas</a>
+              </div>
+            </div>
+            <div class="hero-graphic">
+              <div class="graphic-inner">
+                <div class="graphic-top">
+                  <span>Likes + comments outliers</span
+                  ><span id="flag-total"></span>
+                </div>
+                <div
+                  class="bars"
+                  id="bars"
+                  aria-label="Sample outliers grouped by engagement multiple"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="stats" id="stats"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Shortlist</h2>
+              <a class="pill" href="#reels">All Reels</a>
+            </div>
+            <div class="shortlist" id="shortlist"></div>
+            <p class="caveat" id="limitations"></p>
+          </div>
+        </section>
+        <section id="reels" hidden>
+          <div class="page-head">
+            <h1>Reels</h1>
+            <p>
+              Browse the returned sample and filter by creator or scoring
+              method.
+            </p>
+          </div>
+          <div class="panel">
+            <div class="filters">
+              <input
+                type="search"
+                id="search"
+                placeholder="Creator or shortcode"
+                aria-label="Search Reels"
+              /><select
+                id="creator-filter"
+                aria-label="Filter by creator"
+              ></select
+              ><select id="score-filter" aria-label="Comparison method">
+                <option value="all">All Reels</option>
+                <option value="sample">Sample outliers</option>
+                <option value="dated">Dated outliers</option></select
+              ><span class="meta" id="reel-count" aria-live="polite"></span>
+            </div>
+            <div class="table-box">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Creator</th>
+                    <th>Reel</th>
+                    <th>Published</th>
+                    <th class="number">Listing likes</th>
+                    <th class="number">Listing comments</th>
+                    <th class="number">Median</th>
+                    <th class="number">Multiple</th>
+                    <th>Comparison</th>
+                  </tr>
+                </thead>
+                <tbody id="reel-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="watchlist" hidden>
+          <div class="page-head">
+            <h1>Watchlist</h1>
+            <p>
+              Add Instagram profiles and use the edited list on your next scan.
+            </p>
+          </div>
+          <div class="panel list-editor">
+            <div class="panel-head"><h2 id="creator-count">Creators</h2></div>
+            <form class="edit" id="add">
+              <input
+                id="handle"
+                aria-label="Instagram username or profile URL"
+                placeholder="@handle or profile URL"
+                required
+              /><button class="pill primary" type="submit">Add creator</button>
+            </form>
+            <ul class="creator-list" id="creators"></ul>
+            <div class="actions">
+              <button class="pill primary" id="copy-prompt" type="button">
+                Copy Codex refresh prompt</button
+              ><button class="pill" id="download" type="button">
+                Download watchlist JSON
+              </button>
+            </div>
+            <p class="caveat">
+              Edits are saved as a draft in this browser when storage is
+              available. The refresh prompt saves that list in the workspace and
+              runs a new scan through Vexqo.
+            </p>
+            <textarea
+              id="prompt"
+              class="refresh-text"
+              aria-label="Codex refresh prompt"
+              readonly
+              hidden
+            ></textarea>
+            <p class="status" id="editor-status" role="status"></p>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Collection coverage</h2></div>
+            <div class="table-box">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Creator</th>
+                    <th>Outcome</th>
+                    <th class="number">Reels</th>
+                    <th class="number">Listing dates</th>
+                    <th class="number">Both counts</th>
+                    <th class="number">Credits</th>
+                  </tr>
+                </thead>
+                <tbody id="coverage-rows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        <section id="ideas" hidden>
+          <div class="page-head">
+            <h1>Content ideas</h1>
+            <p>Original Vexqo demos drawn from the shortlisted formats.</p>
+          </div>
+          <div class="panel ideas" id="idea-list"></div>
+        </section>
+        <section id="history" hidden>
+          <div class="page-head">
+            <h1>Run history</h1>
+            <p>Saved observations and Vexqo usage for each scan.</p>
+          </div>
+          <div class="panel">
+            <div class="table-box">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Observed</th>
+                    <th class="number">Creators tried</th>
+                    <th class="number">Reels</th>
+                    <th class="number">Listing credits</th>
+                    <th class="number">Detail credits</th>
+                    <th class="number">Total credits</th>
+                    <th>USD equivalent</th>
+                  </tr>
+                </thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+            </div>
+            <p class="caveat" id="rate"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="application/json" id="dashboard-data">
+      @@DASHBOARD_DATA@@
+    </script>
+    <script>
+      "use strict";
+      const data = JSON.parse(
+        document.getElementById("dashboard-data").textContent,
+      );
+      const $ = (id) => document.getElementById(id);
+      const number = new Intl.NumberFormat(undefined, {
+        maximumFractionDigits: 1,
+      });
+      const money = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      });
+      const date = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Nicosia",
+        dateStyle: "medium",
+      });
+      const time = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Nicosia",
+        timeStyle: "short",
+      });
+      const views = ["overview", "reels", "watchlist", "ideas", "history"];
+      const n = (value) => (value == null ? "—" : number.format(value));
+      const cost = (value) => (value == null ? "—" : money.format(value));
+      const day = (value) =>
+        value && Number.isFinite(Date.parse(value))
+          ? date.format(new Date(value))
+          : "—";
+      const when = (value) =>
+        day(value) === "—"
+          ? "—"
+          : `${day(value)} · ${time.format(new Date(value))}`;
+      const dot = (element, value) => {
+        $(element).textContent = value;
+      };
+      let active = data.runs[0] ?? null;
+
+      function node(tag, name, text) {
+        const element = document.createElement(tag);
+        if (name) element.className = name;
+        if (text != null) element.textContent = text;
+        return element;
+      }
+      function external(label, value, className) {
+        try {
+          const url = new URL(value);
+          if (
+            url.protocol === "https:" &&
+            ["www.instagram.com", "instagram.com", "vexqo.dev"].includes(
+              url.hostname,
+            )
+          ) {
+            const link = node("a", className, label);
+            link.href = url.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            return link;
+          }
+        } catch {
+          /* Leave unavailable links as text. */
+        }
+        return node("span", className, label);
+      }
+      function tableRow(container, cells) {
+        const row = node("tr");
+        cells.forEach((value) => {
+          const cell = node("td");
+          if (value instanceof Node) cell.append(value);
+          else cell.textContent = value == null ? "—" : value;
+          row.append(cell);
+        });
+        $(container).append(row);
+      }
+      function emptyTable(id, width, message) {
+        const row = node("tr");
+        const cell = node("td", "empty", message);
+        cell.colSpan = width;
+        row.append(cell);
+        $(id).append(row);
+      }
+      function scoreText(score) {
+        return score
+          ? `${score.rounded_input ? "≈" : ""}${n(score.multiple)}×`
+          : "—";
+      }
+      function observation(row) {
+        return row.detail?.created_at || row.created_at;
+      }
+      function comparison(row, mode) {
+        const basis = mode === "sample" ? "Sample" : "Dated";
+        return `${basis} · ${row[mode].metric === "likes_only" ? "likes only" : "likes + comments"}`;
+      }
+      function countText(row, metric) {
+        const value = row.metrics?.[metric];
+        return value == null
+          ? "—"
+          : `${row.metrics_precision?.[metric] === "rounded" ? "≈" : ""}${n(value)}`;
+      }
+      function chart() {
+        const bins = [0, 0, 0, 0];
+        for (const reel of active?.reels ?? []) {
+          if (reel.sample?.metric !== "interactions") continue;
+          const multiple = reel.sample.multiple;
+          bins[multiple < 5 ? 0 : multiple < 10 ? 1 : multiple < 25 ? 2 : 3]++;
+        }
+        dot(
+          "flag-total",
+          `${n(bins.reduce((sum, qty) => sum + qty, 0))} flagged`,
+        );
+        $("bars").replaceChildren();
+        const max = Math.max(1, ...bins);
+        ["2–5×", "5–10×", "10–25×", "25×+"].forEach((label, i) => {
+          const bar = node("div", "bar");
+          const track = node("div", "bar-track");
+          const fill = node("div", "bar-fill");
+          fill.style.height = `${(bins[i] * 100) / max}%`;
+          track.append(fill, node("strong", "", n(bins[i])));
+          bar.append(track, node("span", "bar-label", label));
+          $("bars").append(bar);
+        });
+      }
+      function overview() {
+        const run = active;
+        dot(
+          "run-date",
+          run
+            ? `${run.demo ? "Demo · " : ""}${day(run.observed_at)} scan`
+            : "No saved runs",
+        );
+        chart();
+        $("stats").replaceChildren();
+        const withReels = (run?.profiles ?? []).filter(
+          (row) => row.reels,
+        ).length;
+        const dated = (run?.reels ?? []).filter((row) => row.created_at).length;
+        const figures = run
+          ? [
+              [
+                "Reels returned",
+                n(run.reels.length),
+                `${n(dated)} listing dates`,
+              ],
+              [
+                "Sample outliers",
+                n(run.counts.sample),
+                `${n(run.counts.dated)} dated outliers`,
+              ],
+              [
+                "Creator coverage",
+                `${n(withReels)} / ${n(run.profiles.length)}`,
+                "With Reels / attempted",
+              ],
+              [
+                "Run credits",
+                n(run.usage.total),
+                run.usage.usd == null
+                  ? "USD equivalent unavailable"
+                  : `≈ ${cost(run.usage.usd)} USD equivalent`,
+              ],
+            ]
+          : [];
+        figures.forEach(([label, value, note]) => {
+          const tile = node("div", "stat");
+          tile.append(
+            node("span", "stat-label", label),
+            node("strong", "", value),
+            node("small", "", note),
+          );
+          $("stats").append(tile);
+        });
+        $("shortlist").replaceChildren();
+        for (const row of run?.shortlist ?? []) {
+          const article = node("article", "short-row");
+          const body = node("div");
+          const score = node("div", "score");
+          const mode = row.comparison ?? (row.dated ? "dated" : "sample");
+          const result = row[mode];
+          body.append(external(`@${row.creator}`, row.url, "creator-name"));
+          const dateLine = observation(row)
+            ? `${day(observation(row))} · `
+            : "";
+          body.append(node("p", "", dateLine + row.observation));
+          if (row.detail?.metrics)
+            body.append(
+              node(
+                "p",
+                "",
+                `${n(row.detail.metrics.likes)} likes · ${n(row.detail.metrics.comments)} comments in detail`,
+              ),
+            );
+          score.append(
+            node("strong", "", scoreText(result)),
+            node(
+              "small",
+              "",
+              result
+                ? `Median ${n(result.baseline_median)} · ${n(result.baseline_size)} Reels`
+                : "Score unavailable",
+            ),
+          );
+          article.append(
+            node("div", "avatar", row.creator.slice(0, 2).toUpperCase()),
+            body,
+            score,
+          );
+          $("shortlist").append(article);
+        }
+        if (!$("shortlist").childElementCount)
+          $("shortlist").append(
+            node("p", "empty", "No shortlist for this run."),
+          );
+        dot(
+          "limitations",
+          run?.reels.length && !dated
+            ? "Listing dates were missing. Shortlist dates come from individual Reel lookups. Sample scores use the rest of each creator’s returned Reels."
+            : run
+              ? "Sample scores use the rest of each creator’s returned Reels. Dated scores use earlier dated reels."
+              : "",
+        );
+      }
+      function reels() {
+        const q = $("search").value.trim().toLowerCase().replace(/^@/, "");
+        const creator = $("creator-filter").value;
+        const mode = $("score-filter").value;
+        const items = (active?.reels ?? []).filter(
+          (row) =>
+            (!creator || row.creator === creator) &&
+            (!q ||
+              `${row.creator} ${row.shortcode ?? ""}`
+                .toLowerCase()
+                .includes(q)) &&
+            (mode === "all" || row[mode]),
+        );
+        const basis = (row) =>
+          mode === "all" ? (row.sample ? "sample" : "dated") : mode;
+        const scoreGroup = (row) => {
+          const category = basis(row);
+          const score = row[category];
+          if (!score) return 4;
+          return (
+            (category === "dated" ? 2 : 0) +
+            (score.metric === "likes_only" ? 1 : 0)
+          );
+        };
+        items.sort(
+          (a, b) =>
+            scoreGroup(a) - scoreGroup(b) ||
+            (b[basis(b)]?.multiple ?? 0) - (a[basis(a)]?.multiple ?? 0),
+        );
+        dot(
+          "reel-count",
+          `${n(items.length)} of ${n(active?.reels.length ?? 0)} Reels`,
+        );
+        $("reel-rows").replaceChildren();
+        for (const row of items) {
+          const selected = basis(row);
+          const score = row[selected];
+          tableRow("reel-rows", [
+            `@${row.creator}`,
+            external(row.shortcode ?? "Open Reel", row.url),
+            day(observation(row)),
+            countText(row, "likes"),
+            countText(row, "comments"),
+            n(score?.baseline_median),
+            scoreText(score),
+            score ? comparison(row, selected) : "—",
+          ]);
+        }
+        if (!items.length)
+          emptyTable("reel-rows", 8, "No Reels match these filters.");
+      }
+      function coverage() {
+        $("coverage-rows").replaceChildren();
+        for (const row of active?.profiles ?? [])
+          tableRow("coverage-rows", [
+            external(
+              `@${row.creator}`,
+              `https://www.instagram.com/${row.creator}/`,
+            ),
+            row.status,
+            n(row.reels ?? 0),
+            n(row.dated ?? 0),
+            n(row.likes_and_comments ?? 0),
+            n(row.credits),
+          ]);
+        if (!active?.profiles.length)
+          emptyTable("coverage-rows", 6, "No saved collection coverage.");
+      }
+      function ideas() {
+        $("idea-list").replaceChildren();
+        for (const row of active?.ideas ?? []) {
+          const article = node("article", "idea");
+          if (row.fit != null)
+            article.append(node("span", "fit", `${row.fit}/10 brand fit`));
+          article.append(
+            node("h3", "", row.title),
+            node("blockquote", "", row.hook),
+          );
+          for (const [label, field] of [
+            ["Demo", row.demo],
+            ["CTA", row.cta],
+            ["Measure", row.measure],
+          ]) {
+            if (!field) continue;
+            const line = node("p");
+            line.append(
+              node("strong", "", `${label} `),
+              document.createTextNode(field),
+            );
+            article.append(line);
+          }
+          if (row.url)
+            article.append(external("Source Reel ↗", row.url, "meta"));
+          $("idea-list").append(article);
+        }
+        if (!$("idea-list").childElementCount)
+          $("idea-list").append(
+            node("p", "empty", "No content ideas for this run."),
+          );
+      }
+      function renderHistory() {
+        $("history-rows").replaceChildren();
+        for (const run of data.runs) {
+          const open = node(
+            "button",
+            "pill",
+            `${run.demo ? "Demo · " : ""}${when(run.observed_at)}`,
+          );
+          open.onclick = () => {
+            $("run").value = run.id;
+            selectRun();
+            location.hash = "overview";
+          };
+          tableRow("history-rows", [
+            open,
+            n(run.profiles.length),
+            n(run.reels.length),
+            n(run.usage.listing),
+            n(run.usage.details),
+            n(run.usage.total),
+            cost(run.usage.usd),
+          ]);
+        }
+        const price = active?.usage.pricing;
+        $("rate").replaceChildren();
+        if (price?.credits && price.usd != null) {
+          $("rate").append(
+            document.createTextNode(
+              `Selected run’s estimate uses ${cost(price.usd)} for ${n(price.credits)} credits. `,
+            ),
+            external("Pack pricing ↗", price.url),
+          );
+        }
+        if (!data.runs.length) emptyTable("history-rows", 7, "No saved runs.");
+      }
+      function selectRun() {
+        active = data.runs.find((run) => run.id === $("run").value) ?? null;
+        const previous = $("creator-filter").value;
+        $("creator-filter").replaceChildren(new Option("All creators", ""));
+        const creators = [
+          ...new Set((active?.reels ?? []).map((row) => row.creator)),
+        ].sort();
+        creators.forEach((creator) =>
+          $("creator-filter").add(new Option(`@${creator}`, creator)),
+        );
+        if (creators.includes(previous)) $("creator-filter").value = previous;
+        overview();
+        reels();
+        coverage();
+        ideas();
+        renderHistory();
+      }
+
+      const storage = `vexqo-outliers:${data.workspace}`;
+      const fingerprint = JSON.stringify(data.creators);
+      const valid = /^[a-z0-9._]{1,30}$/;
+      let draft = [...data.creators];
+      try {
+        const saved = JSON.parse(localStorage.getItem(storage));
+        if (
+          saved?.fingerprint === fingerprint &&
+          Array.isArray(saved.creators) &&
+          saved.creators.every(
+            (handle) => typeof handle === "string" && valid.test(handle),
+          )
+        )
+          draft = [...new Set(saved.creators)];
+      } catch {
+        /* The HTML still supports exports when browser storage is disabled. */
+      }
+      function handleOf(input) {
+        let value = input.trim().toLowerCase();
+        if (value.includes("://")) {
+          const url = new URL(value);
+          if (
+            url.protocol !== "https:" ||
+            !["instagram.com", "www.instagram.com"].includes(url.host)
+          )
+            throw Error("Enter an Instagram profile URL or username.");
+          value = url.pathname.replace(/^\/+|\/+$/g, "");
+        }
+        value = value.replace(/^@/, "");
+        if (
+          !valid.test(value) ||
+          ["p", "reel", "reels", "stories", "explore"].includes(value)
+        )
+          throw Error("Enter a profile username or an Instagram profile URL.");
+        return value;
+      }
+      function edit(message) {
+        try {
+          localStorage.setItem(
+            storage,
+            JSON.stringify({ fingerprint, creators: draft }),
+          );
+        } catch {
+          message +=
+            " Browser storage is unavailable. Download the list or copy the refresh prompt.";
+        }
+        dot("editor-status", message);
+        $("prompt").hidden = true;
+        renderWatchlist();
+      }
+      function renderWatchlist() {
+        dot(
+          "creator-count",
+          `${n(draft.length)} ${draft.length === 1 ? "creator" : "creators"}`,
+        );
+        $("creators").replaceChildren();
+        $("copy-prompt").disabled = draft.length === 0;
+        for (const handle of draft) {
+          const item = node("li");
+          const remove = node("button", "remove", "×");
+          remove.type = "button";
+          remove.setAttribute("aria-label", `Remove @${handle}`);
+          remove.onclick = () => {
+            draft = draft.filter((value) => value !== handle);
+            edit(`Removed @${handle} from the draft.`);
+          };
+          item.append(
+            external(`@${handle}`, `https://www.instagram.com/${handle}/`),
+            remove,
+          );
+          $("creators").append(item);
+        }
+      }
+      $("add").onsubmit = (event) => {
+        event.preventDefault();
+        try {
+          const handle = handleOf($("handle").value);
+          if (draft.includes(handle)) {
+            dot("editor-status", `@${handle} is already in the watchlist.`);
+            return;
+          }
+          draft.push(handle);
+          $("handle").value = "";
+          edit(`Added @${handle} to the draft.`);
+        } catch (error) {
+          dot("editor-status", error.message);
+        }
+      };
+      $("download").onclick = () => {
+        const blob = new Blob(
+          [JSON.stringify({ creators: draft }, null, 2) + "\n"],
+          { type: "application/json" },
+        );
+        const url = URL.createObjectURL(blob);
+        const link = node("a");
+        link.href = url;
+        link.download = "watchlist.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      };
+      $("copy-prompt").onclick = async () => {
+        const text = `Use $instagram-outlier-finder to save this exact watchlist and refresh the HTML dashboard in ${JSON.stringify(data.workspace)}. Collect a new Vexqo run and keep the saved run history.\n\nCreators: ${draft.map((handle) => "@" + handle).join(", ")}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          dot("editor-status", "Refresh prompt copied. Paste it into Codex.");
+        } catch {
+          const field = $("prompt");
+          field.value = text;
+          field.hidden = false;
+          field.focus();
+          field.select();
+          dot(
+            "editor-status",
+            "Copy the selected prompt and paste it into Codex.",
+          );
+        }
+      };
+      function navigate() {
+        const hash = location.hash.slice(1);
+        const selected = views.includes(hash) ? hash : "overview";
+        views.forEach((id) => {
+          $(id).hidden = id !== selected;
+        });
+        document.querySelectorAll("nav a").forEach((link) => {
+          if (link.hash === "#" + selected)
+            link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", navigate);
+      $("run").add(new Option("No saved runs", ""));
+      if (data.runs.length)
+        $("run").replaceChildren(
+          ...data.runs.map(
+            (run) =>
+              new Option(
+                `${run.demo ? "Demo · " : ""}${when(run.observed_at)}`,
+                run.id,
+              ),
+          ),
+        );
+      $("run").disabled = data.runs.length < 2;
+      $("run").onchange = selectRun;
+      $("search").oninput = reels;
+      $("creator-filter").onchange = reels;
+      $("score-filter").onchange = reels;
+      renderWatchlist();
+      selectRun();
+      navigate();
+    </script>
+  </body>
+</html>

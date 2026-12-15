@@ -1,0 +1,7 @@
+Here’s the workflow from my Reel. Paste this into Claude with Vexqo connected and replace the bracketed line.
+
+I sell [describe your product and who buys it]. Find up to three relevant creators using web search. Link the evidence for each public Instagram handle. If search is unavailable or you can’t verify a handle, ask me for one. Reuse saved data first. Before spending credits, show the estimate and wait for my budget.
+
+Use Vexqo to check up to 24 unique Reels per creator. Pick each creator’s top two by listed comments. Check their detail counts and compare each with the median of that creator’s other listed counts. Show links, dates, sample sizes and math. Flag rounded or missing data, small samples, zero medians and giveaways. Separate what the captions say from what you infer.
+
+Find one repeatable format. Write an original 20-second demo for my product with a hook, a visible result and a useful resource I can share. Report actual credits used.
