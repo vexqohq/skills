@@ -18,8 +18,9 @@ Installing skills adds instructions and local helpers. Connect Vexqo separately 
 
 For Claude Code, the repository is also a plugin marketplace:
 
-```text
-/plugin install vexqo-research --marketplace vexqohq/skills
+```sh
+claude plugin marketplace add vexqohq/skills
+claude plugin install vexqo-research@vexqo
 ```
 
 This loads the skills and the remote MCP declaration. Connect the server through Claude's normal sign-in flow. The repository is directly installable; it is not an approved listing in the Claude or OpenAI directories.
@@ -50,7 +51,7 @@ The remote MCP server is `https://api.vexqo.dev/mcp`. Follow the [connection gui
 
 Python 3 is required for measurement, lint and offline ranking helpers. Run helpers from their skill directory so their relative references resolve. Video rendering requires production tools in the host; a script or plan is not a finished video. Image references are examples from saved research, not a fresh API lookup or a promise of virality.
 
-Check the connected server's actual tool inventory. `render_research`, `get_shopify_product` and `research_product` require the 1.2.0 API deployment; the skill bundle can be installed before that rollout finishes. If a tool is absent, use saved evidence or report the missing capability. MCP Apps need a compatible graphical host; otherwise use a table or saved HTML.
+Check the connected server's actual tool inventory. API 1.2.0 includes `render_research`, `get_shopify_product` and `research_product`. If a tool is absent, use saved evidence or report the missing capability. MCP Apps need a compatible graphical host; otherwise use a table or saved HTML.
 
 For Duskbot, add the MCP URL under Plugins → MCP servers. Its current GitHub skill importer skips nested scripts and references. Keep the complete repository in the bot's project and ask it to read the chosen `skills/<name>/SKILL.md` and relative files when using these helpers. Full-folder import and inline widgets need host verification.
 
